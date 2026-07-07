@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>김진환 포트폴리오</title>
+    <style>
+      :root {
+        --bg: #07111f;
+        --panel: rgba(255, 255, 255, 0.96);
+        --primary: #12324a;
+        --accent: #2f7ea8;
+        --text: #162232;
+        --muted: #64748b;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: "Segoe UI", "Pretendard", "Malgun Gothic", sans-serif;
+        color: var(--text);
+        line-height: 1.7;
+        background:
+          radial-gradient(circle at top left, rgba(47, 126, 168, 0.28), transparent 28%),
+          linear-gradient(135deg, #f5f8fc 0%, #eef5fb 45%, #e4edf6 100%);
+      }
+
+      .container {
+        max-width: 980px;
+        margin: 0 auto;
+        padding: 36px 20px 60px;
+      }
+
+      .hero {
+        background: linear-gradient(135deg, #0f2337 0%, #1b4562 100%);
+        color: white;
+        border-radius: 28px;
+        padding: 36px 32px 32px;
+        box-shadow: 0 20px 45px rgba(2, 12, 27, 0.25);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .hero::before,
+      .hero::after {
+        content: "";
+        position: absolute;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.08);
+      }
+
+      .hero::before {
+        width: 220px;
+        height: 220px;
+        top: -90px;
+        right: -60px;
+      }
+
+      .hero::after {
+        width: 180px;
+        height: 180px;
+        bottom: -90px;
+        left: -50px;
+      }
+
+      .hero-visual {
+        display: flex;
+        justify-content: center;
+        margin-bottom: 20px;
+      }
+
+      .profile-image {
+        width: 220px;
+        height: 220px;
+        object-fit: cover;
+        border-radius: 50%;
+        border: 6px solid rgba(255, 255, 255, 0.25);
+        box-shadow: 0 14px 30px rgba(0, 0, 0, 0.24);
+        background: white;
+      }
+
+      .hero-content {
+        text-align: center;
+        position: relative;
+        z-index: 1;
+      }
+
+      .eyebrow {
+        display: inline-block;
+        font-size: 0.82rem;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+        color: #dceff8;
+        margin-bottom: 8px;
+        font-weight: 700;
+      }
+
+      .hero h1 {
+        font-size: 2.2rem;
+        margin: 0 0 8px;
+        font-weight: 800;
+      }
+
+      .hero .subtitle {
+        font-size: 1.05rem;
+        color: #dceff8;
+        margin: 0 0 12px;
+        font-weight: 600;
+      }
+
+      .hero p {
+        margin: 0 auto 0;
+        max-width: 680px;
+        color: #e5f1f7;
+      }
+
+      .section {
+        background: var(--panel);
+        border-radius: 22px;
+        padding: 26px 28px;
+        margin-top: 20px;
+        box-shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
+      }
+
+      .section h2 {
+        margin: 0 0 16px;
+        color: var(--primary);
+        font-size: 1.2rem;
+        padding-bottom: 8px;
+        border-bottom: 2px solid #e6eef5;
+      }
+
+      .info-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+      }
+
+      .info-card {
+        background: #f7fafc;
+        border: 1px solid #e4ecf4;
+        border-radius: 16px;
+        padding: 14px 16px;
+      }
+
+      .info-card .label {
+        display: block;
+        font-size: 0.84rem;
+        color: var(--accent);
+        font-weight: 700;
+        margin-bottom: 4px;
+        letter-spacing: 0.02em;
+      }
+
+      .project-card {
+        background: #f7fafc;
+        border: 1px solid #e4ecf4;
+        border-radius: 16px;
+        padding: 16px 18px;
+        margin-bottom: 12px;
+      }
+
+      .project-card:last-child {
+        margin-bottom: 0;
+      }
+
+      .project-card strong {
+        color: var(--primary);
+        display: block;
+        margin-bottom: 6px;
+      }
+
+      .footer {
+        text-align: center;
+        color: var(--muted);
+        font-size: 0.95rem;
+        margin-top: 24px;
+      }
+
+      @media (max-width: 700px) {
+        .hero {
+          padding: 28px 20px 24px;
+        }
+
+        .profile-image {
+          width: 180px;
+          height: 180px;
+        }
+
+        .info-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <section class="hero">
+        <div class="hero-visual">
+          <img src="img.png" alt="김진환 프로필 이미지" class="profile-image" />
+        </div>
+        <div class="hero-content">
+          <div class="eyebrow">Portfolio</div>
+          <h1>김진환</h1>
+          <p class="subtitle">실무형 제작 경험과 문제해결 역량을 갖춘 인재</p>
+          <p>
+            안녕하세요. 저는 <strong>지엠테크니컬센터코리아</strong>에 소속된 김진환입니다.
+            설계부터 구현까지 직접 경험하는 과정을 통해, 실용적이고 안정적인 결과를 만드는 데 집중하고 있습니다.
+          </p>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2>기본 정보</h2>
+        <div class="info-grid">
+          <div class="info-card">
+            <span class="label">이름</span>
+            김진환
+          </div>
+          <div class="info-card">
+            <span class="label">소속기관</span>
+            지엠테크니컬센터코리아
+          </div>
+          <div class="info-card">
+            <span class="label">학력</span>
+            인하대학교 학사
+          </div>
+          <div class="info-card">
+            <span class="label">관심 분야</span>
+            기구 설계, 센서 응용, 제작 실습
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2>프로젝트 이력</h2>
+        <div class="project-card">
+          <strong>탁구공 발사대 제작</strong>
+          <p>기능 요구사항을 바탕으로 구조와 동작을 설계하고, 직접 제작해 구현한 프로젝트입니다.</p>
+        </div>
+        <div class="project-card">
+          <strong>스트레인게이지를 활용한 S자형 저울 제작</strong>
+          <p>센서 원리와 측정 시스템을 이해하고, 실제 저울 형태로 적용해 제작한 경험이 있습니다.</p>
+        </div>
+      </section>
+
+      <div class="footer">© 2026 Kim Jin Hwan Portfolio</div>
+    </div>
+  </body>
+</html>
